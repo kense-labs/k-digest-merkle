@@ -1,6 +1,6 @@
 # k-digest-merkle
 
-K0316 · 摘要树校验 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0316 · 摘要树校验 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 域分离二进制 Merkle 摘要树（叶子 0x00||data，内部节点 0x01||L||R）与根摘要计算，拒绝空叶集或超容，防止二次原像混淆。
 
@@ -11,7 +11,7 @@ K0316 · 摘要树校验 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import digest_merkle;`：
 
 ```sh
-k add kense-labs/k-digest-merkle --version "^0.1.0"
+k add kense-labs/k-digest-merkle --version "^0.1.1"
 k lock
 k audit
 ```
