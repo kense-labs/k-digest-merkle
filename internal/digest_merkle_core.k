@@ -1,4 +1,4 @@
-namespace core;
+namespace digest_merkle_core;
 
 import std;
 

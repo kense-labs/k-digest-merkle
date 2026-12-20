@@ -1,6 +1,6 @@
 package {
     name = "digest_merkle"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0316 K 摘要树校验 (数据格式与安全 / 摘要与校验)"

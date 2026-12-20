@@ -1,7 +1,7 @@
 namespace digest_merkle;
 
 import std;
-import .internal.core;
+import .internal.digest_merkle_core;
 
 struct MerkleTree {
     leaves:     u64[16] = [0; 16],
@@ -17,7 +17,7 @@ fn push_leaf(tree: MerkleTree&, data: const u8[:]) -> bool {
     if tree.leaf_count >= 16 {
         return false;
     }
-    tree.leaves[tree.leaf_count] = core::hash_leaf(data);
+    tree.leaves[tree.leaf_count] = digest_merkle_core::hash_leaf(data);
     tree.leaf_count += 1;
     return true;
 }
@@ -35,7 +35,7 @@ fn root_digest(tree: MerkleTree&, out_root: u64&) -> i64 {
         while i < n {
             let l = level[i];
             let r = if i + 1 < n { level[i + 1] } else { l };
-            level[next_n] = core::hash_node(l, r);
+            level[next_n] = digest_merkle_core::hash_node(l, r);
             next_n += 1;
             i += 2;
         }
