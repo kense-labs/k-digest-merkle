@@ -18,5 +18,10 @@ fn main() {
     assert(digest_merkle::push_leaf(t2, "tx4"));
     var r2: u64 = 0;
     assert(digest_merkle::root_digest(t2, r2) == 0 && r2 != r1);
+
+    // Capacity limit at 16 leaves
+    var full = digest_merkle::MerkleTree { .. };
+    for i in 16 { assert(digest_merkle::push_leaf(full, "leaf")); }
+    assert(!digest_merkle::push_leaf(full, "overflow"));
     print("E2E OK");
 }

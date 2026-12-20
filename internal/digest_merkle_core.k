@@ -3,7 +3,7 @@ namespace digest_merkle_core;
 import std;
 
 fn mix64(h: u64, b: u8) -> u64 {
-    var x = h ^ (b as u64);
+    var x = h ^ b;
     x *= 1099511628211;
     x ^= x >> 33;
     return x;
