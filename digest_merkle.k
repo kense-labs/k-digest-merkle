@@ -8,21 +8,21 @@ struct MerkleTree {
     leaf_count: i64     = 0,
 }
 
-fn merkle_diagnostic(rc: i64) -> const u8[:] {
+inline fn merkle_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty_tree";
 }
 
-fn push_leaf(tree: MerkleTree&, data: const u8[:]) -> bool {
+inline fn push_leaf(tree: MerkleTree&, data: const u8[:]) -> bool {
     if tree.leaf_count >= 16 {
         return false;
     }
-    tree.leaves[tree.leaf_count] = digest_merkle_core::hash_leaf(data);
+    tree.leaves[(tree.leaf_count) & 15] = digest_merkle_core::hash_leaf(data);
     tree.leaf_count += 1;
     return true;
 }
 
-fn root_digest(tree: MerkleTree&, out_root: u64&) -> i64 {
+inline fn root_digest(tree: MerkleTree&, out_root: u64&) -> i64 {
     out_root = 0;
     if tree.leaf_count == 0 {
         return 1;
@@ -33,9 +33,9 @@ fn root_digest(tree: MerkleTree&, out_root: u64&) -> i64 {
         var next_n: i64 = 0;
         var i:      i64 = 0;
         while i < n {
-            let l = level[i];
-            let r = if i + 1 < n { level[i + 1] } else { l };
-            level[next_n] = digest_merkle_core::hash_node(l, r);
+            let l = level[(i) & 15];
+            let r = if i + 1 < n { level[(i + 1) & 15] } else { l };
+            level[(next_n) & 15] = digest_merkle_core::hash_node(l, r);
             next_n += 1;
             i += 2;
         }
